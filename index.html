@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Olho no Imóvel · Laudo de precificação com dado de cartório</title>
+<meta name="description" content="Saiba se o preço do imóvel está bom comparado ao que aquele prédio realmente vendeu. Laudo de precificação cruzando ITBI, IPTU e anúncios em Porto Alegre.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172a30;--ink2:#46606a;--mut:#7c919a;--acc:#157a5b;--acc2:#1D9E75;--bg:#f6f8f7;--line:#e4e9e8}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:600;font-size:15px;padding:13px 24px;border-radius:11px;border:none;cursor:pointer;transition:.15s}
+.btn:hover{background:#0f5f47}
+.btn-lg{font-size:16px;padding:15px 30px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(246,248,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.3px}
+.logo small{display:block;font-size:10.5px;font-weight:500;color:var(--mut);letter-spacing:.2px}
+.eye{width:30px;height:30px;border-radius:8px;background:var(--ink);display:flex;align-items:center;justify-content:center}
+/* hero */
+.hero{padding:64px 0 36px}
+.tagpill{display:inline-block;background:#e4f3ec;color:var(--acc);font-size:13px;font-weight:600;padding:6px 13px;border-radius:30px;margin-bottom:20px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.12;letter-spacing:-1px;color:var(--ink);max-width:18ch}
+h1 .hl{color:var(--acc)}
+.sub{font-size:clamp(16px,2.2vw,19px);color:var(--ink2);margin:20px 0 28px;max-width:54ch}
+.cta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cta-note{font-size:13px;color:var(--mut)}
+.trust{margin-top:26px;font-size:13px;color:var(--mut);display:flex;gap:18px;flex-wrap:wrap}
+.trust b{color:var(--ink2);font-weight:600}
+/* diferencial */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:40px 0 10px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.feat .ic{width:40px;height:40px;border-radius:10px;background:#e4f3ec;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.feat h3{font-size:17px;font-weight:700;margin-bottom:7px}
+.feat p{font-size:14.5px;color:var(--ink2)}
+/* sections */
+section{padding:46px 0}
+.sectit{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.sech{font-size:clamp(24px,3.5vw,32px);font-weight:800;letter-spacing:-.6px;margin-bottom:8px}
+.secsub{font-size:16px;color:var(--ink2);max-width:60ch;margin-bottom:30px}
+/* exemplo */
+.example{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.example img{width:100%;max-width:380px;border-radius:18px;box-shadow:0 14px 40px rgba(20,40,40,.18);display:block;margin:0 auto}
+.exlist{list-style:none}
+.exlist li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.exlist li b{color:var(--ink);font-weight:600}
+.chk{color:var(--acc);font-weight:800;flex-shrink:0}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{position:relative;padding-top:8px}
+.stepn{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.step p{font-size:14.5px;color:var(--ink2)}
+/* form */
+#laudo{background:var(--ink);color:#fff;border-radius:24px;padding:46px 40px;margin:20px 0 60px}
+#laudo .secit{color:var(--acc2)}
+#laudo h2{font-size:clamp(24px,3.5vw,30px);font-weight:800;letter-spacing:-.6px;margin-bottom:6px}
+#laudo .fs{font-size:15px;color:#aebcc0;margin-bottom:26px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;color:#aebcc0;font-weight:500}
+.field label .opt{color:#6b7d82}
+.field input,.field textarea{background:#21383f;border:1px solid #335059;border-radius:10px;padding:12px 14px;font-size:15px;color:#fff;outline:none;transition:.15s}
+.field input:focus,.field textarea:focus{border-color:var(--acc2);background:#26424a}
+.field input::placeholder,.field textarea::placeholder{color:#6b7d82}
+.form .btn{grid-column:1/-1;background:var(--acc2);margin-top:6px}
+.form .btn:hover{background:#178a64}
+.formnote{grid-column:1/-1;font-size:12.5px;color:#8fa0a5;margin-top:4px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0;font-size:13px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot b{color:var(--ink2)}
+.disc{margin-top:14px;font-size:12px;color:var(--mut);max-width:70ch}
+@media(max-width:760px){.example{grid-template-columns:1fr}.form{grid-template-columns:1fr}#laudo{padding:34px 22px}.hero{padding:44px 0 20px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav">
+  <div class="logo"><span class="eye"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="#1D9E75" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#1D9E75"/></svg></span>
+    <span>De Olho no Imóvel<small>Inteligência Imobiliária</small></span></div>
+  <a href="#laudo" class="btn">Pedir um laudo</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tagpill">Precificação com dado de cartório · Porto Alegre</span>
+  <h1>Saiba se o preço está bom — comparado ao que <span class="hl">aquele prédio realmente vendeu</span>.</h1>
+  <p class="sub">Um laudo de precificação que cruza <b>ITBI (cartório)</b>, <b>cadastro IPTU</b> e <b>anúncios</b>. Não é a média do bairro: é o valor realizado do <b>seu prédio</b>, com banda e nível de confiança.</p>
+  <div class="cta-row"><a href="#laudo" class="btn btn-lg">Receber um laudo &rarr;</a><span class="cta-note">Resposta em até 24h · primeiros laudos gratuitos</span></div>
+  <div class="trust"><span><b>+360 mil</b> unidades no cadastro</span><span><b>~100 mil</b> vendas de ITBI</span><span>Valor justo por <b>M1 / M2 / M3</b></span></div>
+</div></header>
+
+<section class="wrap" style="padding-top:10px">
+  <div class="feats">
+    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21V9l9-6 9 6v12" stroke="#157a5b" stroke-width="2" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#157a5b" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <h3>O próprio prédio, não a média</h3><p>Onde há histórico, comparamos com as vendas reais do <b>seu prédio</b> (lente M3) — imune à micro-localização que distorce a média do bairro.</p></div>
+    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="#157a5b" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h3>Preço de cartório (ITBI)</h3><p>Trabalhamos com o <b>valor realizado</b> registrado em cartório, não com o preço pedido do anúncio — que costuma estar acima do que fecha.</p></div>
+    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" stroke="#157a5b" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#157a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Pega endereço errado</h3><p>Cada laudo confere a área anunciada contra a tipologia real do prédio e <b>sinaliza quando o número não bate</b> — o erro mais comum dos anúncios.</p></div>
+  </div>
+</section>
+
+<section class="wrap"><div class="sectit">Um exemplo</div><h2 class="sech">É isso que chega no seu e-mail</h2>
+  <p class="secsub">Cada laudo traz o valor justo com banda, as três lentes de mercado (M1/M2/M3), o histograma da região, os ajustes aplicados e a verificação de endereço.</p>
+  <div class="example">
+    <img src="exemplo.png" alt="Exemplo de laudo de precificação De Olho no Imóvel">
+    <ul class="exlist">
+      <li><span class="chk">✓</span><div><b>Valor justo</b> com banda e nível de confiança (alta / média / baixa)</div></li>
+      <li><span class="chk">✓</span><div><b>Quanto anunciar</b> e <b>fechamento esperado</b> do segmento</div></li>
+      <li><span class="chk">✓</span><div>As <b>três lentes</b>: pedido na região, vendido na região, vendido no prédio</div></li>
+      <li><span class="chk">✓</span><div><b>Condomínio e IPTU</b>, ajustes por área, vaga, condição e localização</div></li>
+      <li><span class="chk">✓</span><div><b>Verificação de endereço</b> e qualidade dos dados — transparente</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap"><div class="sectit">Como funciona</div><h2 class="sech">Três passos</h2><div style="height:26px"></div>
+  <div class="steps">
+    <div class="step"><div class="stepn">1</div><h3>Você manda o endereço</h3><p>Logradouro, número e unidade — e o link do anúncio, se tiver. Leva 30 segundos no formulário abaixo.</p></div>
+    <div class="step"><div class="stepn">2</div><h3>A gente cruza os dados</h3><p>Cadastro IPTU + ITBI + anúncios. Calculamos o valor justo, a banda, a liquidez e a confiança — e checamos o endereço.</p></div>
+    <div class="step"><div class="stepn">3</div><h3>Você recebe o PDF</h3><p>Por e-mail ou WhatsApp, em até 24h. Pronto pra mostrar ao cliente ou decidir a compra.</p></div>
+  </div>
+</section>
+
+<section class="wrap"><div id="laudo">
+  <div class="sectit secit" style="color:var(--acc2)">Peça o seu</div>
+  <h2>Receba o laudo do seu imóvel</h2>
+  <p class="fs">Preencha abaixo. Respondemos em até 24h — os primeiros laudos são gratuitos.</p>
+  <!-- ATIVAR: pegue uma chave grátis em https://web3forms.com (digite seu e-mail, a chave chega na hora) e cole em access_key abaixo -->
+  <form class="form" id="laudoForm">
+    <input type="hidden" name="access_key" value="SUA_CHAVE_WEB3FORMS">
+    <input type="hidden" name="subject" value="Novo pedido de laudo — De Olho no Imóvel">
+    <input type="hidden" name="from_name" value="Site De Olho no Imóvel">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="field"><label>Seu nome</label><input name="nome" required placeholder="Nome e sobrenome"></div>
+    <div class="field"><label>WhatsApp ou e-mail</label><input name="contato" required placeholder="(51) 9... ou voce@email.com"></div>
+    <div class="field"><label>Logradouro</label><input name="logradouro" required placeholder="Rua / Avenida"></div>
+    <div class="field"><label>Número</label><input name="numero" required placeholder="123"></div>
+    <div class="field"><label>Complemento / unidade <span class="opt">(opcional)</span></label><input name="complemento" placeholder="apto 402"></div>
+    <div class="field"><label>Área privativa em m² <span class="opt">(opcional)</span></label><input name="area" placeholder="ex.: 72"></div>
+    <div class="field full"><label>Link do anúncio <span class="opt">(opcional, ajuda muito)</span></label><input name="link_anuncio" placeholder="https://..."></div>
+    <div class="field full"><label>Observação <span class="opt">(opcional)</span></label><textarea name="observacao" rows="2" placeholder="É pra anunciar, comprar, ou só curiosidade?"></textarea></div>
+    <button class="btn" type="submit">Quero meu laudo &rarr;</button>
+    <p class="formnote" id="formMsg">Ao enviar, você concorda em ser contatado sobre este laudo. Não compartilhamos seus dados.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><b>De Olho no Imóvel</b> · Inteligência Imobiliária Ltda · Porto Alegre/RS</div>
+    <div><a href="#laudo">Pedir um laudo</a></div>
+  </div>
+  <p class="disc">Estimativa de mercado por comparação, ancorada em transações registradas (ITBI) do próprio prédio e da região, e em anúncios ativos. Não constitui laudo de avaliação na forma da NBR 14653.</p>
+</div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('laudoForm'); if(!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button'), msg=document.getElementById('formMsg');
+    btn.textContent='Enviando…'; btn.disabled=true;
+    var data=Object.fromEntries(new FormData(f));
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j.success){ msg.style.color='#1D9E75'; msg.innerHTML='✓ Recebido! Retornamos em até 24h com o seu laudo.'; f.reset(); btn.textContent='Enviado ✓'; }
+        else { btn.textContent='Quero meu laudo →'; btn.disabled=false; msg.style.color='#d98a8a'; msg.textContent='Não consegui enviar — confira a chave do formulário (access_key) ou chame no WhatsApp.'; }
+      })
+      .catch(function(){ btn.textContent='Quero meu laudo →'; btn.disabled=false; msg.style.color='#d98a8a'; msg.textContent='Erro de conexão — tente de novo.'; });
+  });
+})();
+</script>
+</body>
+</html>
